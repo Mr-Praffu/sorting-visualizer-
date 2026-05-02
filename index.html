@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sorting Visualizer | Algorithm Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="control-panel">
+      <div class="brand-block">
+        <div class="brand-mark">SV</div>
+        <div>
+          <p class="eyebrow">Algorithm Studio</p>
+          <h1>Sorting Visualizer</h1>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <label for="algorithm">Algorithm</label>
+        <select id="algorithm">
+          <option value="bubble">Bubble Sort</option>
+          <option value="selection">Selection Sort</option>
+          <option value="insertion">Insertion Sort</option>
+          <option value="merge">Merge Sort</option>
+          <option value="quick">Quick Sort</option>
+          <option value="heap">Heap Sort</option>
+          <option value="shell">Shell Sort</option>
+          <option value="cocktail">Cocktail Sort</option>
+        </select>
+      </div>
+
+      <div class="panel-section range-grid">
+        <div>
+          <label for="size">Array Size</label>
+          <input id="size" type="range" min="10" max="90" value="42" />
+        </div>
+        <span id="sizeValue" class="stat-pill">42</span>
+      </div>
+
+      <div class="panel-section range-grid">
+        <div>
+          <label for="speed">Animation Speed</label>
+          <input id="speed" type="range" min="1" max="100" value="58" />
+        </div>
+        <span id="speedValue" class="stat-pill">58%</span>
+      </div>
+
+      <div class="button-grid">
+        <button id="generateBtn" class="secondary-btn" type="button">New Array</button>
+        <button id="shuffleBtn" class="secondary-btn" type="button">Shuffle</button>
+        <button id="sortBtn" class="primary-btn" type="button">Start Sort</button>
+        <button id="stopBtn" class="danger-btn" type="button">Reset</button>
+      </div>
+
+      <div class="panel-section">
+        <label>Data Pattern</label>
+        <div class="pattern-grid">
+          <button class="pattern-btn active" data-pattern="random" type="button">Random</button>
+          <button class="pattern-btn" data-pattern="nearly" type="button">Nearly</button>
+          <button class="pattern-btn" data-pattern="reverse" type="button">Reverse</button>
+          <button class="pattern-btn" data-pattern="few" type="button">Few Unique</button>
+          <button class="pattern-btn demo-pattern" data-pattern="demo" type="button">Demo Array</button>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <p class="card-label">Current Operation</p>
+        <p id="operationText">Choose an algorithm and press Start Sort.</p>
+      </div>
+    </aside>
+
+    <main class="main-stage">
+      <section class="hero-band">
+        <div>
+          <p class="eyebrow">Interactive learning through motion</p>
+          <h2>Watch every comparison, swap, split, and merge happen live.</h2>
+        </div>
+        <div class="metric-strip">
+          <div>
+            <span id="comparisons">0</span>
+            <small>Comparisons</small>
+          </div>
+          <div>
+            <span id="swaps">0</span>
+            <small>Writes / Swaps</small>
+          </div>
+          <div>
+            <span id="passes">0</span>
+            <small>Passes</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="visualizer-shell">
+        <div class="visualizer-header">
+          <div>
+            <p class="eyebrow">Live Canvas</p>
+            <h3 id="algorithmTitle">Bubble Sort</h3>
+          </div>
+          <div class="legend">
+            <span><i class="idle"></i>Unsorted</span>
+            <span><i class="active"></i>Comparing</span>
+            <span><i class="swap"></i>Swapping</span>
+            <span><i class="sorted"></i>Sorted</span>
+          </div>
+        </div>
+        <div id="bars" class="bars" aria-label="Sorting visualization"></div>
+        <div class="array-board" aria-label="Array value visualization">
+          <div class="array-title">
+            <span>arr[]</span>
+            <code id="arrayCode">arr[] = {7, 3, 9, 4, 10, 1, 5, 2, 6, 8}</code>
+          </div>
+          <div id="arrayTiles" class="array-tiles"></div>
+        </div>
+      </section>
+
+      <section class="info-grid">
+        <article class="info-panel">
+          <p class="eyebrow">How It Works</p>
+          <h3 id="explainTitle">Bubble Sort</h3>
+          <p id="description"></p>
+          <div id="steps" class="steps"></div>
+        </article>
+
+        <article class="info-panel complexity-panel">
+          <p class="eyebrow">Complexity</p>
+          <h3>Performance Notes</h3>
+          <div class="complexity-grid">
+            <div>
+              <span>Best</span>
+              <strong id="bestCase">O(n)</strong>
+            </div>
+            <div>
+              <span>Average</span>
+              <strong id="avgCase">O(n^2)</strong>
+            </div>
+            <div>
+              <span>Worst</span>
+              <strong id="worstCase">O(n^2)</strong>
+            </div>
+            <div>
+              <span>Space</span>
+              <strong id="spaceCase">O(1)</strong>
+            </div>
+          </div>
+          <p id="complexityNote" class="note"></p>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
